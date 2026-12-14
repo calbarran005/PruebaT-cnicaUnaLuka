@@ -37,8 +37,8 @@ export function TopProducts({ products, metric }: { products: ProductSales[]; me
         {products.map((p) => (
           <li key={p.sku} title={`${p.name}\n${formatNumber(p.units)} unidades · ${formatMoney(p.total)}`}>
             <div className="flex items-baseline justify-between gap-3 text-sm">
-              <p className="min-w-0 truncate">
-                <span className="mr-2 font-mono text-xs text-ink-600">{p.sku}</span>
+              <p className="line-clamp-3 min-w-0 sm:line-clamp-1">
+                <span className="mr-2 block font-mono sm:inline text-xs text-ink-600">{p.sku}</span>
                 {p.name}
               </p>
               <p className="shrink-0 font-bold tabular-nums">

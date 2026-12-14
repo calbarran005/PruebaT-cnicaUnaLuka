@@ -19,7 +19,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
         </p>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-3">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 [&>*:first-child]:col-span-2 sm:[&>*:first-child]:col-span-1">
         <StatTile label="Total de ventas" value={formatMoney(summary.total)} />
         <StatTile label="N° de pedidos" value={formatNumber(summary.orders)} />
         <StatTile label="N° de unidades vendidas" value={formatNumber(summary.units)} />

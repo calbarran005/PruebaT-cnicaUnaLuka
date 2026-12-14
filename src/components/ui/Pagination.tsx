@@ -11,16 +11,19 @@ export function Pagination({ page, pages, onChange }: PaginationProps) {
   if (pages <= 1) return null;
 
   return (
-    <nav aria-label="Paginación" className="flex items-center gap-1">
-      <button type="button" className={BUTTON} disabled={page === 1} onClick={() => onChange(page - 1)}>
+    <nav aria-label="Paginación" className="flex w-full items-center justify-between gap-1 sm:w-auto">
+      <span className="order-2 text-xs font-bold sm:hidden">
+        Página {page} de {pages}
+      </span>
+      <button type="button" className={`${BUTTON} order-1 sm:order-none`} disabled={page === 1} onClick={() => onChange(page - 1)}>
         Anterior
       </button>
       {Array.from({ length: pages }, (_, i) => i + 1).map((n) => (
-        <button key={n} type="button" className={BUTTON} aria-current={n === page ? "page" : undefined} onClick={() => onChange(n)}>
+        <button key={n} type="button" className={`${BUTTON} hidden sm:block`} aria-current={n === page ? "page" : undefined} onClick={() => onChange(n)}>
           {n}
         </button>
       ))}
-      <button type="button" className={BUTTON} disabled={page === pages} onClick={() => onChange(page + 1)}>
+      <button type="button" className={`${BUTTON} order-3 sm:order-none`} disabled={page === pages} onClick={() => onChange(page + 1)}>
         Siguiente
       </button>
     </nav>

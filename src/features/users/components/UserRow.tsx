@@ -25,8 +25,8 @@ export function UserRow({ user, isSelf }: { user: User; isSelf: boolean }) {
   }
 
   return (
-    <li className="grid items-center gap-3 px-6 py-4 md:grid-cols-[1fr_12rem_8rem_8rem]">
-      <div className="flex min-w-0 items-center gap-3">
+    <li className="grid grid-cols-[1fr_auto] items-center gap-3 px-4 py-4 sm:px-6 md:grid-cols-[1fr_12rem_8rem_8rem]">
+      <div className="col-span-2 flex min-w-0 items-center gap-3 md:col-span-1">
         <span aria-hidden className={`grid size-10 shrink-0 place-items-center rounded-full text-sm font-bold ${user.active ? "bg-brand-50 text-brand-700" : "bg-canvas text-ink-600"}`}>
           {initials(user.name)}
         </span>
@@ -43,7 +43,7 @@ export function UserRow({ user, isSelf }: { user: User; isSelf: boolean }) {
       </div>
 
       {isSelf ? (
-        <p className="text-sm font-semibold text-ink-600 md:col-span-3">{ROLE_LABELS[user.role]} · no puedes cambiar tus propios permisos</p>
+        <p className="text-sm font-semibold text-ink-600 col-span-2 md:col-span-3">{ROLE_LABELS[user.role]} · no puedes cambiar tus propios permisos</p>
       ) : (
         <>
           <RoleSelect value={role} disabled={pending} onChange={(e) => setRole(e.target.value as Role)} />
@@ -61,7 +61,7 @@ export function UserRow({ user, isSelf }: { user: User; isSelf: boolean }) {
             </span>
             {active ? "Activo" : "Inactivo"}
           </button>
-          <Button type="button" variant="accent" disabled={!changed || pending} onClick={save} className="disabled:cursor-default">
+          <Button type="button" variant="accent" disabled={!changed || pending} onClick={save} className="col-span-2 disabled:cursor-default md:col-span-1">
             {pending ? "Guardando…" : "Guardar"}
           </Button>
         </>

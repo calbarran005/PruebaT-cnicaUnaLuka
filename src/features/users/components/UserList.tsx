@@ -30,7 +30,7 @@ export function UserList({ users, currentUserId }: { users: User[]; currentUserI
 
   return (
     <Card className="!p-0">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-6 py-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-4 py-4 sm:px-6">
         <input
           type="search"
           value={search}
@@ -66,7 +66,7 @@ export function UserList({ users, currentUserId }: { users: User[]; currentUserI
         ))}
       </ul>
 
-      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line px-6 py-3">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line px-4 py-3 sm:px-6">
         <p className="text-xs text-ink-600">
           {visible.length
             ? `${start + 1}–${start + shown.length} de ${visible.length} usuarios`
