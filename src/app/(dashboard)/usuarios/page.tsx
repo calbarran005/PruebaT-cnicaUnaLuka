@@ -13,7 +13,7 @@ export default async function UsersPage() {
       <div>
         <Link
           href="/"
-          className="mb-3 inline-flex min-h-10 items-center gap-2 rounded-full border border-line bg-surface px-4 text-sm font-bold text-ink-700 hover:border-brand-600 hover:text-brand-700"
+          className="bg-blue-600 mb-3 inline-flex min-h-10 items-center gap-2 rounded-full border border-line px-4 text-sm font-bold text-white hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
         >
           <span aria-hidden>←</span> Regresar
         </Link>
