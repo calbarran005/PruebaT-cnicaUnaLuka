@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Card } from "@/components/ui/Card";
 import { requireAdmin } from "@/features/auth/session";
 import { NewUserForm } from "@/features/users/components/NewUserForm";
@@ -10,6 +11,12 @@ export default async function UsersPage() {
   return (
     <div className="space-y-6">
       <div>
+        <Link
+          href="/"
+          className="mb-3 inline-flex min-h-10 items-center gap-2 rounded-full border border-line bg-surface px-4 text-sm font-bold text-ink-700 hover:border-brand-600 hover:text-brand-700"
+        >
+          <span aria-hidden>←</span> Regresar
+        </Link>
         <h1 className="text-2xl font-extrabold">Usuarios y permisos</h1>
         <p className="text-sm text-ink-600">
           <strong>Administrador:</strong> consulta las ventas y gestiona usuarios. <strong>Solo lectura:</strong> solo consulta. Los cambios se aplican
