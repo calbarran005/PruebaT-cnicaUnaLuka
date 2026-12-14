@@ -7,12 +7,12 @@ Sistema web para consultar las ventas del equipo Comercial (enero a mayo 2026).
 Requiere Node.js 24 o superior.
 
 1. `npm install`
-2. Copiar `control_ventas_2026.xlsx` y `detalle_pedidos_2026.xlsx` en `data/`.
-3. Copiar `.env.example` como `.env.local` y completar `AUTH_SECRET` y `DEMO_PASSWORD`.
+2. Copiar `control_ventas_2026.xlsx` y `detalle_pedidos_2026.xlsx` en `data/`. No se incluyen en el repositorio porque tienen datos de clientes.
+3. Copiar `.env.example` como `.env.local` y completar `AUTH_SECRET` y `DEMO_PASSWORD` .
 4. `npm run import`
 5. `npm run dev` y abrir http://localhost:3000
 
-Ingreso temporal: código de vendedor (ej. `UL4`) o `ADMIN`, con la contraseña definida en `DEMO_PASSWORD`.
+Ingreso temporal: código de vendedor (ej. `UL4`) o `ADMIN`, con la contraseña definida en `DEMO_PASSWORD` donde debe ser definida en nuetro .env.
 
 ### Ingreso con Google
 
