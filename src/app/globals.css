@@ -1,0 +1,23 @@
+@import "tailwindcss";
+
+/* Paleta tomada de unaluka.com */
+@theme {
+  --font-sans: var(--font-archivo), system-ui, sans-serif;
+  --color-brand-50: #fdf0f0;
+  --color-brand-100: #fce7e7;
+  --color-brand-600: #e00a0a;
+  --color-brand-700: #b30808;
+  --color-brand-800: #7b0606;
+  --color-unaluka-yellow: #fed700;
+  --color-ink-600: #78716c;
+  --color-ink-700: #44403c;
+  --color-ink-900: #1c1917;
+  --color-canvas: #f5f4f2;
+  --color-surface: #ffffff;
+  --color-line: #e7e5e4;
+}
+
+body {
+  background: var(--color-canvas);
+  color: var(--color-ink-900);
+}

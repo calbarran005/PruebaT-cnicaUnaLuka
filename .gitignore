@@ -1,0 +1,11 @@
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+
+# Datos con información personal de clientes: no se versionan
+*.xlsx
+data/*.db*
+
+.env*
+!.env.example
