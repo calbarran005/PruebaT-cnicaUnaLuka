@@ -39,7 +39,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       if (account?.provider !== "google") return true;
       const email = profile?.email?.toLowerCase();
       if (!email || profile?.email_verified !== true) return false;
-      if (email === process.env.ADMIN_EMAIL?.trim().toLowerCase()) ensureAdmin(email);
+      if (email === process.env.ADMIN_EMAIL?.trim().toLowerCase()) ensureAdmin(email, profile.name ?? undefined);
       return Boolean(findActiveUser("email", email));
     },
     jwt({ token, user, account, profile }) {

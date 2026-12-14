@@ -32,11 +32,13 @@ export function updateUser(id: number, role: Role, active: boolean): void {
 }
 
 /** Garantiza que el correo de ADMIN_EMAIL pueda administrar el sistema. */
-export function ensureAdmin(email: string): void {
+export function ensureAdmin(email: string, name = "Administrador"): void {
   getDb()
     .prepare(
-      `INSERT INTO users (email, name, role) VALUES (?, 'Administrador', 'admin')
-       ON CONFLICT (email) DO UPDATE SET role = 'admin', active = 1`,
+      // El nombre de la cuenta solo reemplaza al genérico, nunca uno escrito a mano.
+      `INSERT INTO users (email, name, role) VALUES (?, ?, 'admin')
+       ON CONFLICT (email) DO UPDATE SET role = 'admin', active = 1,
+         name = CASE WHEN users.name = 'Administrador' THEN excluded.name ELSE users.name END`,
     )
-    .run(email.toLowerCase());
+    .run(email.toLowerCase(), name);
 }
