@@ -25,9 +25,9 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
                 : "No se pudo ingresar. Inténtalo de nuevo."}
             </p>
           )}
-          <GoogleButton />
-          <p className="my-4 text-center text-xs font-semibold text-ink-600">o ingresa con tu código</p>
           <LoginForm />
+          <p className="my-4 text-center text-xs font-semibold text-ink-600">o</p>
+          <GoogleButton />
         </Card>
       </div>
     </main>
