@@ -28,11 +28,5 @@ En Google Cloud Console crear un cliente OAuth de aplicación web con origen `ht
 - Ingresar mediante Google.
 - Gestionar usuarios con permisos de Administrador o Solo lectura.
 
-## Criterios sobre los datos
-
-- La fuente de las ventas es `detalle_pedidos`; el control de Comercial queda importado para conciliar.
-- Venta = pedidos `Completada` y `Activa`. La hoja `Resumen` suma también cancelados y borradores, por eso sus cifras son distintas.
-- El top de SKU excluye servicios y líneas sin SKU.
-- Las líneas repetidas idénticas se conservan: no se puede saber si son un error.
 
 
