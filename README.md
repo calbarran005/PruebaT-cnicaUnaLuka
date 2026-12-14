@@ -14,13 +14,18 @@ Requiere Node.js 24 o superior.
 
 Ingreso temporal: código de vendedor (ej. `UL4`) o `ADMIN`, con la contraseña definida en `DEMO_PASSWORD`.
 
+### Ingreso con Google
+
+En Google Cloud Console crear un cliente OAuth de aplicación web con origen `http://localhost:3000` y redirección `http://localhost:3000/api/auth/callback/google`. Completar `AUTH_GOOGLE_ID`, `AUTH_GOOGLE_SECRET` y `ADMIN_EMAIL` en `.env.local`. Ese correo entra como Administrador y registra a los demás en **Usuarios**.
+
 ## Desarrollado
 
 - Importación de ambos Excel a SQLite.
-- Ingreso por código de vendedor, con roles Administrador y Solo lectura.
+- Ingreso con Google (solo correos autorizados) y, temporalmente, por código de vendedor.
+- Gestión de usuarios con roles Administrador y Solo lectura.
 
 ## Pendiente
 
 - Panel de ventas (total, evolución mensual, SKU y vendedores).
 - Consulta de pedidos.
-- Ingreso con Google y gestión de usuarios.
+

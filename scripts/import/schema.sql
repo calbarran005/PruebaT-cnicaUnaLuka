@@ -20,7 +20,8 @@ CREATE INDEX idx_control_pedido ON control_entries (pedido);
 -- Los usuarios no se borran al reimportar.
 CREATE TABLE IF NOT EXISTS users (
   id INTEGER PRIMARY KEY,
-  username TEXT NOT NULL UNIQUE,
+  username TEXT UNIQUE, -- código de vendedor (acceso temporal)
+  email TEXT UNIQUE,    -- cuenta de Google
   name TEXT NOT NULL,
   role TEXT NOT NULL CHECK (role IN ('admin', 'viewer')),
   active INTEGER NOT NULL DEFAULT 1
