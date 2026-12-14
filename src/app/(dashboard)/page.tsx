@@ -1,8 +1,9 @@
 import { requireUser } from "@/features/auth/session";
 import { MonthlyChart } from "@/features/dashboard/components/MonthlyChart";
+import { SellerSales } from "@/features/dashboard/components/SellerSales";
 import { StatTile } from "@/features/dashboard/components/StatTile";
 import { TopProducts } from "@/features/dashboard/components/TopProducts";
-import { getMonthlySales, getSummary, getTopProducts } from "@/lib/db/sales";
+import { getMonthlySales, getSalesBySeller, getSummary, getTopProducts } from "@/lib/db/sales";
 import { formatDate, formatMoney, formatNumber } from "@/lib/format";
 
 export default async function DashboardPage({ searchParams }: { searchParams: Promise<{ top?: string }> }) {
@@ -26,6 +27,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
       </div>
 
       <MonthlyChart data={getMonthlySales()} note={`El último mes está incompleto: datos hasta el ${formatDate(summary.lastDate)}.`} />
+      <SellerSales sellers={getSalesBySeller()} />
       <TopProducts products={getTopProducts(metric)} metric={metric} />
     </div>
   );

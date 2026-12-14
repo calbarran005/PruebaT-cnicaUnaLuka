@@ -12,7 +12,10 @@ export function Header({ user }: { user: User }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
 
-  const links = [{ href: "/", label: "Panel" }];
+  const links = [
+    { href: "/", label: "Panel" },
+    { href: "/pedidos", label: "Pedidos" },
+  ];
   if (user.role === "admin") links.push({ href: "/usuarios", label: "Usuarios" });
 
   const navLinks = links.map((link) => (
@@ -20,7 +23,7 @@ export function Header({ user }: { user: User }) {
       key={link.href}
       href={link.href}
       onClick={() => setOpen(false)}
-      aria-current={pathname === link.href ? "page" : undefined}
+      aria-current={pathname === link.href || pathname.startsWith(`${link.href}/`) ? "page" : undefined}
       className="rounded-full px-4 py-2 text-sm font-bold transition hover:bg-white/15 aria-[current]:bg-white aria-[current]:text-brand-700"
     >
       {link.label}

@@ -61,3 +61,21 @@ export function getTopProducts(metric: ProductMetric, limit = 10): ProductSales[
      GROUP BY sku ORDER BY ${order} DESC LIMIT ${Math.trunc(limit)}`,
   );
 }
+
+export interface SellerSales {
+  code: string | null; // null: web, marketplaces y bots
+  name: string | null;
+  orders: number;
+  units: number;
+  total: number;
+}
+
+/** Ventas por vendedor. Todo lo que no tiene código de vendedor se agrupa en una sola fila. */
+export function getSalesBySeller(): SellerSales[] {
+  return query<SellerSales>(
+    `SELECT codigo AS code, CASE WHEN codigo IS NOT NULL THEN MAX(vendedor) END AS name,
+            COUNT(DISTINCT pedido) AS orders, SUM(cantidad) AS units, SUM(total_pen) AS total
+     FROM order_lines WHERE ${IS_SALE}
+     GROUP BY codigo ORDER BY codigo IS NULL, total DESC`,
+  );
+}
