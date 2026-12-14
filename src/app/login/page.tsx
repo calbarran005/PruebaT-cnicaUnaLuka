@@ -21,7 +21,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
           {error && (
             <p role="alert" className="mb-4 rounded-lg bg-brand-50 px-3 py-2 text-sm font-medium text-brand-700">
               {error === "AccessDenied"
-                ? "Tu cuenta de Google se encuentra inactiva."
+                ? "Tu cuenta se encuentra inactiva y/o no está registrada."
                 : "No se pudo ingresar. Inténtalo de nuevo."}
             </p>
           )}
