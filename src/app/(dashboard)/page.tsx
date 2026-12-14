@@ -15,14 +15,14 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
       <div>
         <h1 className="text-2xl font-extrabold">Hola, {user.name}</h1>
         <p className="text-sm text-ink-600">
-          Ventas al {formatDate(summary.lastDate)}. Incluye pedidos completados y activos.
+          Ventas al {formatDate(summary.lastDate)}.
         </p>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-3">
         <StatTile label="Total de ventas" value={formatMoney(summary.total)} />
-        <StatTile label="Pedidos" value={formatNumber(summary.orders)} />
-        <StatTile label="Unidades vendidas" value={formatNumber(summary.units)} />
+        <StatTile label="N° de pedidos" value={formatNumber(summary.orders)} />
+        <StatTile label="N° de unidades vendidas" value={formatNumber(summary.units)} />
       </div>
 
       <MonthlyChart data={getMonthlySales()} note={`El último mes está incompleto: datos hasta el ${formatDate(summary.lastDate)}.`} />
