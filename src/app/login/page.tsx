@@ -16,7 +16,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
           <Brand />
         </div>
         <Card>
-          <h1 className="text-xl font-extrabold">Ingresa a tu cuenta</h1>
+          <h1 className="text-xl font-extrabold">Iniciar Sesión</h1>
           <p className="mt-1 mb-5 text-sm text-ink-600">Seguimiento de ventas del equipo Comercial.</p>
           {error && (
             <p role="alert" className="mb-4 rounded-lg bg-brand-50 px-3 py-2 text-sm font-medium text-brand-700">
