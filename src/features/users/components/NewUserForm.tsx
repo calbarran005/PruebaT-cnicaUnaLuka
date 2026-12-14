@@ -11,19 +11,18 @@ export function NewUserForm() {
 
   return (
     <form action={action}>
-      <div className="flex flex-wrap items-end gap-3">
-        <div className="min-w-48 flex-1">
-          <TextField label="Nombre" name="name" required />
-        </div>
-        <div className="min-w-56 flex-1">
-          <TextField label="Correo de Google" name="email" type="email" required />
-        </div>
-        <RoleSelect />
+      <div className="grid items-end gap-3 md:grid-cols-[1fr_1.3fr_12rem_auto]">
+        <TextField label="Nombre" name="name" placeholder="Nombre y apellido" required />
+        <TextField label="Correo de Google" name="email" type="email" placeholder="persona@gmail.com" required />
+        <label className="block">
+          <span className="mb-1 block text-sm font-semibold text-ink-700">Rol</span>
+          <RoleSelect defaultValue="viewer" />
+        </label>
         <Button type="submit" disabled={pending}>
-          Agregar
+          {pending ? "Agregando…" : "Agregar usuario"}
         </Button>
       </div>
-      <p aria-live="polite" className={`mt-3 text-sm font-medium ${state.error ? "text-brand-700" : "text-ink-600"}`}>
+      <p aria-live="polite" className={`mt-2 text-sm font-medium ${state.error ? "text-brand-700" : "text-emerald-700"}`}>
         {state.error ?? state.success}
       </p>
     </form>

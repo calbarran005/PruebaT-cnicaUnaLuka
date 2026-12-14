@@ -22,11 +22,12 @@ export async function addUser(_previous: UserFormState, form: FormData): Promise
   return { success: `${email} ya puede ingresar con Google.` };
 }
 
-export async function saveUser(form: FormData): Promise<void> {
+export async function saveUser(id: number, role: Role, active: boolean): Promise<UserFormState> {
   const admin = await requireAdmin();
-  const id = Number(form.get("id"));
+  if (!Number.isInteger(id)) return { error: "Usuario no válido." };
   // Un administrador no puede quitarse el acceso a sí mismo.
-  if (!Number.isInteger(id) || id === admin.id) return;
-  updateUser(id, toRole(form.get("role")), form.get("active") === "1");
+  if (id === admin.id) return { error: "No puedes cambiar tus propios permisos." };
+  updateUser(id, role === "admin" ? "admin" : "viewer", active === true);
   revalidatePath("/usuarios");
+  return { success: "Permisos actualizados." };
 }

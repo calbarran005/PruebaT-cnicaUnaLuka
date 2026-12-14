@@ -1,30 +1,70 @@
+"use client";
+
+import { useState, useTransition } from "react";
 import { Button } from "@/components/ui/Button";
-import { ROLE_LABELS, type User } from "@/lib/roles";
-import { saveUser } from "../actions";
+import { ROLE_LABELS, type Role, type User } from "@/lib/roles";
+import { saveUser, type UserFormState } from "../actions";
 import { RoleSelect } from "./RoleSelect";
 
+const initials = (name: string) =>
+  name
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((word) => word[0]?.toUpperCase())
+    .join("");
+
 export function UserRow({ user, isSelf }: { user: User; isSelf: boolean }) {
+  const [role, setRole] = useState<Role>(user.role);
+  const [active, setActive] = useState(Boolean(user.active));
+  const [state, setState] = useState<UserFormState>({});
+  const [pending, startTransition] = useTransition();
+  const changed = role !== user.role || active !== Boolean(user.active);
+
+  function save() {
+    startTransition(async () => setState(await saveUser(user.id, role, active)));
+  }
+
   return (
-    <li className="flex flex-wrap items-center justify-between gap-3 py-3">
-      <div>
-        <p className="font-bold">{user.name}</p>
-        <p className="text-sm text-ink-600">{user.email ?? `Código ${user.username}`}</p>
+    <li className="grid items-center gap-3 px-6 py-4 md:grid-cols-[1fr_12rem_8rem_8rem]">
+      <div className="flex min-w-0 items-center gap-3">
+        <span aria-hidden className={`grid size-10 shrink-0 place-items-center rounded-full text-sm font-bold ${user.active ? "bg-brand-50 text-brand-700" : "bg-canvas text-ink-600"}`}>
+          {initials(user.name)}
+        </span>
+        <div className="min-w-0">
+          <p className="truncate font-bold">
+            {user.name}
+            {isSelf && <span className="ml-2 rounded-full bg-unaluka-yellow px-2 py-0.5 text-xs">Tú</span>}
+          </p>
+          <p className="truncate text-sm text-ink-600">{user.email ?? `Código ${user.username}`}</p>
+          <p aria-live="polite" className={`text-xs font-semibold ${state.error ? "text-brand-700" : "text-emerald-700"}`}>
+            {changed ? <span className="text-ink-600">Cambios sin guardar</span> : (state.error ?? state.success)}
+          </p>
+        </div>
       </div>
+
       {isSelf ? (
-        <p className="text-sm text-ink-600">{ROLE_LABELS[user.role]} (tú)</p>
+        <p className="text-sm font-semibold text-ink-600 md:col-span-3">{ROLE_LABELS[user.role]} · no puedes cambiar tus propios permisos</p>
       ) : (
-        // La clave reinicia los controles cuando cambian los datos guardados.
-        <form action={saveUser} key={`${user.role}-${user.active}`} className="flex items-center gap-2">
-          <input type="hidden" name="id" value={user.id} />
-          <RoleSelect defaultValue={user.role} />
-          <select name="active" aria-label="Estado" defaultValue={user.active} className="min-h-11 rounded-full border border-line bg-surface px-3 text-sm">
-            <option value={1}>Activo</option>
-            <option value={0}>Inactivo</option>
-          </select>
-          <Button type="submit" variant="accent">
-            Guardar
+        <>
+          <RoleSelect value={role} disabled={pending} onChange={(e) => setRole(e.target.value as Role)} />
+          <button
+            type="button"
+            role="switch"
+            aria-checked={active}
+            aria-label={`Acceso de ${user.name}`}
+            disabled={pending}
+            onClick={() => setActive(!active)}
+            className="flex min-h-11 cursor-pointer items-center gap-2 text-sm font-semibold"
+          >
+            <span className={`flex h-6 w-11 items-center rounded-full p-0.5 transition ${active ? "justify-end bg-emerald-600" : "justify-start bg-ink-600/40"}`}>
+              <span className="size-5 rounded-full bg-white shadow" />
+            </span>
+            {active ? "Activo" : "Inactivo"}
+          </button>
+          <Button type="button" variant="accent" disabled={!changed || pending} onClick={save} className="disabled:cursor-default">
+            {pending ? "Guardando…" : "Guardar"}
           </Button>
-        </form>
+        </>
       )}
     </li>
   );

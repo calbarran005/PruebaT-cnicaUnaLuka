@@ -1,7 +1,7 @@
 import { Card } from "@/components/ui/Card";
 import { requireAdmin } from "@/features/auth/session";
 import { NewUserForm } from "@/features/users/components/NewUserForm";
-import { UserRow } from "@/features/users/components/UserRow";
+import { UserList } from "@/features/users/components/UserList";
 import { listUsers } from "@/lib/db/users";
 
 export default async function UsersPage() {
@@ -9,18 +9,18 @@ export default async function UsersPage() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-extrabold">Usuarios y permisos</h1>
+      <div>
+        <h1 className="text-2xl font-extrabold">Usuarios y permisos</h1>
+        <p className="text-sm text-ink-600">
+          <strong>Administrador:</strong> consulta las ventas y gestiona usuarios. <strong>Solo lectura:</strong> solo consulta. Los cambios se aplican
+          en la siguiente página que abra la persona.
+        </p>
+      </div>
       <Card>
         <h2 className="mb-4 font-bold">Dar acceso</h2>
         <NewUserForm />
       </Card>
-      <Card>
-        <ul className="divide-y divide-line">
-          {listUsers().map((user) => (
-            <UserRow key={user.id} user={user} isSelf={user.id === admin.id} />
-          ))}
-        </ul>
-      </Card>
+      <UserList users={listUsers()} currentUserId={admin.id} />
     </div>
   );
 }
