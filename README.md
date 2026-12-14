@@ -23,9 +23,17 @@ En Google Cloud Console crear un cliente OAuth de aplicación web con origen `ht
 - Importación de ambos Excel a SQLite.
 - Ingreso con Google (solo correos autorizados) y, temporalmente, por código de vendedor.
 - Gestión de usuarios con roles Administrador y Solo lectura.
+- Panel con total de ventas, evolución mensual y top 10 de SKU.
+
+## Criterios sobre los datos
+
+- La fuente de las ventas es `detalle_pedidos`; el control de Comercial queda importado para conciliar.
+- Venta = pedidos `Completada` y `Activa`. La hoja `Resumen` suma también cancelados y borradores, por eso sus cifras son distintas.
+- El top de SKU excluye servicios y líneas sin SKU.
+- Las líneas repetidas idénticas se conservan: no se puede saber si son un error.
 
 ## Pendiente
 
-- Panel de ventas (total, evolución mensual, SKU y vendedores).
+- Ventas por vendedor.
 - Consulta de pedidos.
 
